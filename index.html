@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Gerador de declaração de IA</title>
+<meta name="description" content="Formulário em português que gera a declaração de uso de inteligência artificial em trabalhos acadêmicos, com base nas normas da Capes, do CNPq e do CNE de 2026. A pessoa informa o trabalho, o fomento, as ferramentas, as fases e as finalidades, confirma as verificações e copia o texto em português ou inglês, também em LaTeX e Markdown, ou baixa em Word. Traz um resumo do que cada norma pede. Visual em azul e amarelo, com a folha do documento ao lado do formulário.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1728);--ink:light-dark(#10233f,#eef3fc);--mut:light-dark(#4a5a73,#b3c0d6);--line:light-dark(#8593a8,#61728f);--soft:light-dark(#f1f3f6,#1a2740);--blue:light-dark(#1747c9,#8fb0ff);--on:light-dark(#fff,#0e1728);--red:light-dark(#b83606,#ff9d78)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding:20px 0 90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h2{font-size:26px;font-weight:800;line-height:1.1}
+button,input,select,textarea{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:#ffc93c;color:#10233f}
+header .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding-top:28px}
+header h1{font-size:clamp(34px,6vw,52px);font-weight:900;line-height:1;letter-spacing:-.03em;text-wrap:balance}
+header p{margin:12px 0 26px;max-width:54ch;font-weight:500}
+header svg{flex:none;width:clamp(96px,20vw,190px);height:auto;display:block}
+</style>
+<header><div class="wrap"><div><h1>Declaração de uso de IA</h1><p>Preencha os dados do trabalho e copie o texto pronto, conforme as regras da Capes, do CNPq e do CNE.</p></div>
+<svg aria-hidden="true" viewBox="0 0 190 150" fill="none" stroke="#10233f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M60 34V16"/><circle cx="60" cy="10" r="7" fill="#c43c08"/><rect x="14" y="34" width="92" height="66" rx="17" fill="#fff"/><rect x="27" y="48" width="66" height="36" rx="13" fill="#10233f"/><circle cx="46" cy="66" r="6" fill="#ffc93c" stroke="none"/><circle cx="74" cy="66" r="6" fill="#ffc93c" stroke="none"/><path d="M47 100v12h26v-12" fill="#9db7f5"/><path d="M18 156v-28q0-16 16-16h52q16 0 16 16v28" fill="#9db7f5"/><rect x="104" y="30" width="78" height="104" rx="7" fill="#fff"/><path d="M118 50h34M118 66h50M118 82h50M118 98h28"/><circle cx="164" cy="114" r="17" fill="#1747c9"/><path d="M156 114l6 6 10-12" stroke="#fff"/><path d="M100 128q8-2 12-14" stroke-width="9"/></svg>
+</div></header>
+<style>
+main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;padding-block:32px 60px}
+form{display:grid;gap:40px;align-content:start}
+section{display:grid;gap:18px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.f{display:grid;gap:6px;align-content:start;font-weight:600}
+.f small,.hint{font-weight:400;font-size:14px;color:var(--mut)}
+.f input,.f select,.f textarea{width:100%;min-height:48px;padding:11px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);font-weight:400;font-size:16px}
+.f textarea{min-height:84px;resize:vertical}
+.btn{min-height:48px;padding:10px 18px;border-radius:8px;border:2px solid var(--ink);background:transparent;font-weight:700}
+.main{background:var(--blue);border-color:var(--blue);color:var(--on)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.link{border:0;background:none;padding:10px 0;min-height:44px;font-weight:700;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.tool{background:var(--soft);border-radius:14px;padding:18px;display:grid;gap:16px}
+.tool .row{justify-content:space-between}
+.chk{display:flex;flex-wrap:wrap;gap:0 24px}
+details summary{padding:11px 0;min-height:44px;font-weight:700;color:var(--blue)}details>div{display:grid;gap:16px;padding-top:6px}
+fieldset{border:0;margin:0;padding:0}legend{padding:0 0 8px;font-weight:600}
+.ck{display:flex;gap:12px;align-items:flex-start;padding:9px 0;min-height:44px;cursor:pointer}
+.ck input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--blue)}
+.ck span{display:block}.ck b{font-weight:600;display:block}
+.warn{border:2px solid var(--red);border-radius:10px;padding:12px 14px;color:var(--ink)}
+.warn b{color:var(--red)}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="wrap">
+<form id="form" autocomplete="off" novalidate>
+<section><div class="row" style="justify-content:space-between"><h2>Trabalho</h2><button type="button" class="link" id="ex">Preencher com exemplo</button></div>
+<label class="f">Tipo de trabalho<select id="tipo"></select><small id="tipoN"></small></label>
+<fieldset><legend>O trabalho tem bolsa ou apoio de agência?</legend><div class="chk"><label class="ck"><input type="checkbox" id="a-capes" data-a="capes"><span>Capes</span></label><label class="ck"><input type="checkbox" id="a-cnpq" data-a="cnpq"><span>CNPq</span></label><label class="ck"><input type="checkbox" id="a-outra" data-a="outra"><span>Outra agência</span></label></div><p class="hint">Sem apoio, deixe em branco.</p></fieldset>
+<label class="f" id="agBox">Qual outra agência?<input id="agencia"></label>
+<label class="f">Título<textarea id="titulo" rows="2"></textarea></label>
+<label class="f">Autor(a)<input id="autor"><small>Se houver mais de um, separe com ponto e vírgula.</small></label>
+<div class="two"><label class="f">Orientador(a)<input id="orient"></label><label class="f">Programa ou curso<input id="prog"></label><label class="f">Instituição<input id="inst"></label><label class="f">Cidade<input id="cidade"></label><label class="f">Data<input id="data" type="date"><small>Em branco, usa a data de hoje.</small></label></div>
+</section>
+<section><h2>Uso de IA</h2>
+<fieldset><legend>Você usou algum sistema de IA?</legend><label class="ck"><input type="radio" name="uso" id="usoS" value="s" checked><span>Sim</span></label><label class="ck"><input type="radio" name="uso" id="usoN" value="n"><span>Não</span></label></fieldset>
+<div id="toolsBox" style="display:grid;gap:18px"><p class="hint">Conte também a IA embutida em tradutores, corretores, buscadores e programas de análise de dados (Capes, art. 11).</p><div id="tools" style="display:grid;gap:18px"></div><div><button type="button" class="btn" id="add">Adicionar outra ferramenta</button></div></div>
+<div id="predBox" style="display:grid;gap:14px"><div><h3>Modelo preditivo</h3><p class="hint">Classificação, agrupamento, árvore de decisão, rede neural, análise bayesiana e técnicas parecidas. O CNPq pede declaração mesmo quando o método faz parte da própria pesquisa (3.004, art. 9º).</p><label class="ck"><input type="checkbox" id="predOn"><span>O trabalho treinou um modelo preditivo</span></label></div>
+<div id="predF" style="display:grid;gap:16px"><label class="f">Técnica ou modelo<input id="ptec"><small>Ex.: árvore de decisão</small></label><label class="f">Finalidade<input id="pfin"><small>Ex.: classificar municípios por risco fiscal</small></label><label class="f">Como validou (opcional)<textarea id="pval"></textarea></label></div></div>
+<datalist id="lf"></datalist>
+</section>
+<section id="confBox"><div><h2>Confirmações</h2><p class="hint" style="margin-top:8px">Marque só o que for verdade. Cada item vira uma frase da declaração.</p></div><div id="conf"></div></section>
+<div><button type="button" class="link" id="limpar">Limpar tudo</button><span id="limpaQ" hidden> Apagar todos os dados? <button type="button" class="link" id="limpaS">Apagar</button> <button type="button" class="link" id="limpaC">Cancelar</button></span><p class="hint">Nada do que você digita é enviado a um servidor.</p><label class="ck"><input type="checkbox" id="salvar"><span>Guardar o rascunho neste navegador<span class="hint">Desmarque em computador compartilhado.</span></span></label></div>
+</form>
+<style>
+#out{display:grid;gap:16px;align-content:start}
+.tabs{display:flex;flex-wrap:wrap;gap:4px 18px}
+.tabs label{display:flex;gap:8px;align-items:center;min-height:44px;font-weight:600;cursor:pointer}
+.tabs input{width:20px;height:20px;accent-color:var(--blue);margin:0}
+#folha{background:#fff;color:#10233f;border:1.5px solid #8593a8;border-radius:4px;padding:clamp(20px,4vw,40px);font:15px/1.6 Arial,sans-serif;overflow-wrap:anywhere;box-shadow:8px 8px 0 #1747c9}
+#folha h3{font-size:16px;text-align:center;line-height:1.35;margin-bottom:20px}
+#folha p{margin-bottom:12px}#folha .i{padding-left:18px}#folha .c{text-align:center;margin:0}
+#folha mark{background:#ffe7a0;color:#10233f;padding:0 3px}
+#folha pre{margin:0;white-space:pre-wrap;font:13px/1.55 ui-monospace,Menlo,Consolas,monospace}
+#pend ul{margin:6px 0 0;padding-left:20px}
+@media(min-width:901px){#out{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;padding:4px 12px 12px 4px}#barra{display:none}}
+#barra{position:sticky;bottom:0;background:#10233f;color:#fff;padding:10px 16px max(10px,env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:600}
+#barra a{background:#ffc93c;color:#10233f;border-radius:8px;padding:11px 16px;font-weight:700;text-decoration:none;white-space:nowrap}
+@media(min-width:901px){#barra{display:none}}
+</style>
+<section id="out" aria-label="Declaração"><h2>Sua declaração</h2>
+<div class="tabs" role="radiogroup" aria-label="Formato"><label><input type="radio" name="fmt" id="fD" value="doc" checked>Documento</label><label><input type="radio" name="fmt" id="fP" value="par">Parágrafo</label><label><input type="radio" name="fmt" id="fF" value="form">Formulário</label></div>
+<p class="hint" id="fmtN"></p>
+<div class="two"><label class="f">Idioma<select id="lang"><option value="pt">Português</option><option value="en">Inglês</option></select></label><label class="f">Copiar como<select id="sf"><option value="txt">Texto</option><option value="md">Markdown</option><option value="tex">LaTeX</option></select></label></div>
+<label class="ck"><input type="checkbox" id="cit"><span>Citar as normas no texto</span></label>
+<p class="hint" id="enN">O que você escreveu nos campos não é traduzido. Preencha em inglês o título, o período e os detalhes.</p>
+<div class="warn" id="pend" role="status"></div>
+<div id="folha"></div>
+<div class="row"><button type="button" class="btn main" id="copiar">Copiar texto</button><button type="button" class="btn" id="word">Baixar em Word</button></div>
+<p id="msg" role="status" style="font-weight:600"></p>
+<p class="hint">Modelo sugerido, não oficial. A Capes ainda vai definir o modelo dela e os casos de dispensa (arts. 32 e 39). Se o seu programa ou revista tiver formulário próprio, use o deles.</p>
+</section>
+</main>
+<div id="barra"><span id="barT"></span><a href="#out">Ver declaração</a></div>
+<style>
+#normas{display:grid;gap:26px;padding-block:10px 56px}
+#nl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 48px}
+#nl article{border-top:3px solid var(--ink);padding-top:14px;display:grid;gap:8px;align-content:start}
+#nl h3{font-size:18px;line-height:1.25}#nl a,#mais a{color:var(--blue);display:inline-block;padding:6px 0}
+#nl .on{justify-self:start;background:#ffc93c;color:#10233f;font-weight:700;font-size:14px;padding:3px 10px;border-radius:6px}
+#mais{display:grid;gap:10px;max-width:75ch}#mais ul{margin:0;padding-left:20px}#mais li{margin-bottom:10px}
+@media(max-width:700px){#nl{grid-template-columns:minmax(0,1fr)}}
+footer{background:#1747c9;color:#fff;font-size:14px}footer .wrap{padding-block:26px;display:grid;gap:10px}
+</style>
+<section id="normas" class="wrap"><h2>O que cada norma pede</h2><div id="nl"></div>
+<div id="mais"><h3>O que programas e revistas têm pedido a mais</h3><ul>
+<li><b>Comandos (<i>prompts</i>).</b> Pedidos por programas da UnB, da UFC e da UFG. O campo opcional fica em “Mais detalhes”, em cada ferramenta.</li>
+<li><b>Período de uso.</b> Pedido pela UFC e pela UFG.</li>
+<li><b>Como você conferiu.</b> A UFC e a UFG pedem a descrição da validação humana.</li>
+<li><b>Dados inseridos na IA.</b> A UFG pede a natureza dos dados e as medidas de proteção.</li>
+<li><b>Lugar da declaração.</b> O guia da SciELO, de 2023, pede o uso no resumo e na seção de métodos. A UnB pede uma seção chamada “Integridade e Uso de IA”.</li></ul>
+<p class="hint">Fontes: <a href="https://prppg.ufc.br/wp-content/uploads/2025/09/sei-23067.053369-2025-11.pdf">UFC, pró-reitoria</a> · <a href="https://pgap.unb.br/wp-content/uploads/2026/06/SEI_14394469_Resolucao_PGAP_04_2026.pdf">UnB, administração pública</a> · <a href="https://files.cercomp.ufg.br/weby/up/59/o/Norma_CPGMTSP_020.pdf">UFG, medicina tropical</a> · <a href="https://wp.scielo.org/wp-content/uploads/Guia-de-uso-de-ferramentas-e-recursos-de-IA-20230914.pdf">SciELO</a>. Consulta em 23 dez. 2026.</p></div></section>
+<footer><div class="wrap">
+<p>CONSELHO NACIONAL DE DESENVOLVIMENTO CIENTÍFICO E TECNOLÓGICO. Portaria nº 2.664, de 6 de março de 2026. <b>Diário Oficial da União</b>: seção 1, Brasília, DF, ed. 47, p. 4, 11 mar. 2026.</p>
+<p>CONSELHO NACIONAL DE DESENVOLVIMENTO CIENTÍFICO E TECNOLÓGICO. Portaria nº 3.004, de 16 de novembro de 2026. <b>Diário Oficial da União</b>: seção 1, extra A, Brasília, DF, ed. 217-A, p. 1, 18 nov. 2026.</p>
+<p>CONSELHO NACIONAL DE EDUCAÇÃO. Conselho Pleno. Resolução nº 1, de 11 de novembro de 2026. <b>Diário Oficial da União</b>: seção 1, extra B, Brasília, DF, ed. 213-B, p. 7, 12 nov. 2026.</p>
+<p>COORDENAÇÃO DE APERFEIÇOAMENTO DE PESSOAL DE NÍVEL SUPERIOR. Portaria nº 494, de 10 de dezembro de 2026. <b>Diário Oficial da União</b>: seção 1, Brasília, DF, ed. 234, p. 59, 14 dez. 2026.</p></div></footer>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='decl-ia-1';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NOR={
+ capes:['Portaria CAPES nº 494, de 10 de dezembro de 2026','Capes: Portaria nº 494/2026','Mestrado, doutorado e tudo o que tem apoio da Capes.','Declarar no próprio trabalho os sistemas usados e a finalidade (art. 14). Em propostas e relatórios, preencher o campo obrigatório (art. 32). Revisar tudo e não delegar à IA o núcleo intelectual (arts. 29 a 31).','https://www.in.gov.br/web/dou/-/portaria-capes-n-494-de-10-de-dezembro-de-2026-750278470'],
+ cnpq:['Portaria CNPq nº 3.004, de 16 de novembro de 2026','CNPq: Portaria nº 3.004/2026','Pesquisa com apoio do CNPq.','Declarar a IA generativa em todas as fases, com ferramenta, versão quando disponível, fase e finalidade (art. 4º). Verificar pessoalmente (art. 6º), não inserir material sigiloso (art. 7º) e declarar o treinamento de modelos preditivos (art. 9º). A omissão sem justificativa vai para apuração.','https://www.in.gov.br/web/dou/-/portaria-cnpq-n-3.004-de-16-de-novembro-de-2026-745254401'],
+ cnpq0:['Portaria CNPq nº 2.664, de 6 de março de 2026','CNPq: Portaria nº 2.664/2026','Pesquisa com apoio do CNPq e usuários das plataformas dele.','Declarar ferramenta e finalidade em qualquer fase. É vedado apresentar conteúdo gerado por IA como se fosse humano e inserir projeto de terceiros na IA para fazer parecer (art. 9º, I).','https://www.in.gov.br/web/dou/-/portaria-cnpq-n-2.664-de-6-de-marco-de-2026-691779232'],
+ cne:['Resolução CNE/CP nº 1, de 11 de novembro de 2026','CNE: Resolução CNE/CP nº 1/2026','Toda a educação brasileira, inclusive a graduação.','Ser transparente sobre o uso e responder pelo conteúdo (art. 10). Na pesquisa, declarar quando a contribuição da IA for relevante em textos, análise de dados, revisão bibliográfica ou programação (art. 28). As instituições têm 12 meses para adequar suas políticas (art. 46).','https://abmes.org.br/arquivos/legislacoes/resolucao-cne-ces-no-1-2026-11-13-24eff443.pdf']};
+const TIPOS={
+ dis:['Dissertação de mestrado','da dissertação','Declaração obrigatória no próprio trabalho (Capes, art. 14).'],
+ tes:['Tese de doutorado','da tese','Declaração obrigatória no próprio trabalho (Capes, art. 14).'],
+ disc:['Trabalho de disciplina da pós','do trabalho acadêmico','Declaração obrigatória no próprio trabalho (Capes, art. 14, no mestrado e no doutorado).'],
+ art:['Artigo para revista ou evento','do artigo','Veja se a revista ou o evento tem modelo próprio.'],
+ pro:['Projeto ou proposta de fomento','da proposta','Marque abaixo a agência que vai receber a proposta.'],
+ rel:['Relatório ou prestação de contas','do relatório','Marque abaixo a agência. Na Capes, a IA só pode organizar, formatar, revisar a língua e traduzir (art. 33).'],
+ tcc:['TCC de graduação ou de especialização','do trabalho de conclusão de curso','A resolução do CNE pede transparência sobre o uso (art. 10). Confira também as regras do curso.']};
+const tem=a=>S.apoio.includes(a);
+// normas citadas: [chave, dispositivo]
+function citas(){const t=S.tipo,r=[];
+ if(['dis','tes','disc'].includes(t))r.push(['capes','do art. 14']);
+ else if((t=='pro'||t=='rel')&&tem('capes'))r.push(['capes',t=='rel'?'dos arts. 32 e 33':'do art. 32']);
+ else if(tem('capes'))r.push(['capes','dos arts. 29 a 31']);
+ if(tem('cnpq')){r.push(['cnpq','do art. 4º'+(S.uso=='s'&&S.predOn?' e do art. 9º':'')]);r.push(['cnpq0','do art. 9º, inciso I,'])}
+ if(t=='tcc'||t=='art'||!r.length)r.push(['cne',t=='tcc'?'dos arts. 10 e 28':'do art. 28']);
+ return r}
+const FAS=[['con','Concepção','concepção','conception'],['lit','Revisão de literatura','revisão de literatura','literature review'],['col','Coleta de dados','coleta de dados','data collection'],['ana','Análise de dados','análise de dados','data analysis'],['cod','Geração de códigos','geração de códigos','code generation'],['red','Redação','redação','writing'],['rev','Revisão do texto','revisão do texto','text revision'],['sub','Submissão','submissão','submission']];
+const FIN=[
+ ['rev','Revisão ortográfica, gramatical e da redação','revisão ortográfica, gramatical e da redação','spelling, grammar and style revision'],
+ ['fmt','Formatação','formatação do texto','text formatting'],
+ ['trad','Tradução','tradução de textos','translation'],
+ ['org','Organização de informações e tabelas','organização de informações e tabelas','organization of information and tables'],
+ ['sum','Resumo de textos','resumo de textos','text summarization'],
+ ['cons','Análise de consistência','análise de consistência','consistency checking'],
+ ['plan','Planejamento inicial','planejamento inicial (cronograma, mapas conceituais ou esboços)','initial planning (schedule, concept maps or outlines)'],
+ ['ref','Busca preliminar de referências','busca preliminar de referências bibliográficas','preliminary search for references'],
+ ['hip','Sugestão de hipóteses, perguntas ou recortes','sugestão de hipóteses, perguntas ou delimitações, a partir de insumos próprios','suggestion of hypotheses, questions or scope, based on the authors’ own input'],
+ ['dad','Apoio à análise de dados','apoio à análise de dados','support for data analysis'],
+ ['cod','Apoio à programação','apoio à programação','support for programming'],
+ ['img','Imagens ou figuras','produção de imagens ou figuras','production of images or figures'],
+ ['sint','Dados sintéticos ou simulações','geração de dados sintéticos ou simulações','generation of synthetic data or simulations'],
+ ['out','Outra finalidade','']];
+const RELOK=['rev','fmt','trad','org'];
+const CONF=[
+ ['rev','Eu mesmo(a) revisei e validei tudo o que teve ajuda de IA','Sem deixar a conferência final para outra IA e atento(a) a vieses (Capes, arts. 31 e 32; CNPq 3.004, art. 6º).',p=>`Todo o conteúdo produzido com auxílio desses sistemas foi integralmente revisado e validado por ${p?'nós':'mim'}, sem delegar a verificação final a ferramentas de inteligência artificial.`],
+ ['refs','Conferi cada referência citada','Existência, relevância e precisão (Capes, arts. 29, IV, e 30, IV).',()=>'As referências citadas foram conferidas quanto à existência, à relevância e à precisão.'],
+ ['aut','A parte intelectual do trabalho é minha','Concepção, hipóteses, método, análise, interpretação e conclusões (Capes, arts. 4º, VII, e 30).',p=>`A concepção, as hipóteses, o desenho metodológico, a análise, a interpretação e as conclusões são de ${p?'nossa':'minha'} autoria.`],
+ ['cred','Não apresentei texto de IA como se fosse humano nem dei autoria à IA','CNPq 2.664, art. 9º, I, d; Capes, art. 30, III; CNE, art. 28.',()=>'Nenhum conteúdo gerado por inteligência artificial foi apresentado como se fosse de autoria humana, e nenhum sistema figura como autor ou coautor.'],
+ ['sig','Não inseri na IA material sigiloso ou de acesso restrito','Inclui projetos de terceiros em avaliação (CNPq 3.004, art. 7º).',()=>'Não foi inserido nas ferramentas conteúdo sigiloso, confidencial ou de acesso restrito.'],
+ ['termo','Li os termos de uso das ferramentas','Veja se o que você digita pode treinar modelos (CNPq 3.004, art. 6º, § 2º).',p=>`${p?'Lemos':'Li'} os termos de uso das ferramentas quanto ao uso dos dados inseridos para treinamento de modelos.`],
+ ['lgpd','Se usei dados pessoais, respeitei a LGPD','Avalie anonimizar antes de usar (CNPq 3.004, art. 5º; Capes, art. 2º).',()=>'Eventuais dados pessoais foram tratados conforme a Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018).'],
+ ['ocu','Não há instrução ou texto oculto no arquivo','Capes, art. 15.',()=>'O arquivo não contém conteúdo oculto nem instruções destinadas a manipular sistemas automatizados.'],
+ ['resp','Assumo a responsabilidade integral pelo trabalho','Capes, art. 29; CNPq 2.664, art. 9º, I, f; CNE, art. 10.',p=>`${p?'Assumimos':'Assumo'} a responsabilidade integral pela autoria, pela validação técnica e pela precisão das informações.`]];
+const CEN={
+ rev:p=>`All content produced with the support of these systems was fully reviewed and validated by ${p?'us':'me'}, without delegating final verification to artificial intelligence tools.`,
+ refs:()=>'All cited references were checked for existence, relevance and accuracy.',
+ aut:p=>`The conception, hypotheses, methodological design, analysis, interpretation and conclusions are ${p?'our':'my'} own.`,
+ cred:()=>'No content generated by artificial intelligence was presented as human-authored, and no system is listed as author or co-author.',
+ sig:()=>'No secret, confidential or restricted content was entered into the tools.',
+ termo:p=>`${p?'We':'I'} have read the terms of use of the tools regarding the use of submitted data for model training.`,
+ lgpd:()=>'Any personal data were processed in accordance with the Brazilian General Data Protection Law (Law No. 13,709/2018).',
+ ocu:()=>'The file contains no hidden content or instructions intended to manipulate automated systems.',
+ resp:p=>`${p?'We':'I'} take full responsibility for the authorship, technical validation and accuracy of the information.`};
+const NEN={capes:'CAPES Ordinance No. 494 of 10 December 2026',cnpq:'CNPq Ordinance No. 3,004 of 16 November 2026',cnpq0:'CNPq Ordinance No. 2,664 of 6 March 2026',cne:'CNE/CP Resolution No. 1 of 11 November 2026'};
+const DEN={'do art. 14':'Article 14','do art. 32':'Article 32','dos arts. 32 e 33':'Articles 32 and 33','dos arts. 29 a 31':'Articles 29 to 31','do art. 4º':'Article 4','do art. 4º e do art. 9º':'Articles 4 and 9','do art. 9º, inciso I,':'Article 9, item I,','dos arts. 10 e 28':'Articles 10 and 28','do art. 28':'Article 28'};
+const OEN={dis:'the master’s dissertation',tes:'the doctoral thesis',disc:'the academic paper',art:'the article',pro:'the proposal',rel:'the report',tcc:'the final course paper'};
+const FER='ChatGPT,Claude,Gemini,Copilot,DeepSeek,Perplexity,NotebookLM,Grok,Mistral,GitHub Copilot,Cursor,Elicit,Consensus,SciSpace,Scite,ResearchRabbit,Connected Papers,Litmaps,Semantic Scholar,Rayyan,ASReview,DeepL,Google Tradutor,Grammarly,LanguageTool,Writefull,Paperpal,Whisper,Midjourney,Gamma,Canva'.split(',');
+const ing=()=>S.lang=='en',L=(a,b)=>ing()?b:a;
+const F=['tipo','titulo','autor','orient','prog','inst','cidade','data','agencia','ptec','pfin','pval','lang','sf'];
+const novo=()=>({nome:'',ver:'',per:'',partes:'',fas:[],fin:[],out:'',met:'',pro:'',val:'',dad:'',ab:false});
+const vazio=()=>({v:2,lang:'pt',sf:'txt',cit:true,salvar:true,predOn:false,ptec:'',pfin:'',pval:'',apoio:[],agencia:'',tipo:'dis',titulo:'',autor:'',orient:'',prog:'',inst:'',cidade:'',data:'',uso:'s',fmt:'doc',tools:[novo()],conf:[]});
+let S=vazio();
+const load=o=>{const v=vazio();if(o&&typeof o=='object'){for(const k in v)if(typeof o[k]==typeof v[k])v[k]=o[k];if(!TIPOS[v.tipo])v.tipo='dis';v.tools=Array.isArray(v.tools)&&v.tools.length?v.tools.map(t=>({...novo(),...t})):[novo()];if(!Array.isArray(v.conf))v.conf=[];if(!Array.isArray(v.apoio))v.apoio=[];if(o.v!==2){v.v=2;v.conf=[];if(v.tipo=='pro'||v.tipo=='rel')v.apoio=['capes']}v.tools.forEach(t=>{if(t.fin.includes('pred')){v.predOn=true;t.fin=t.fin.filter(x=>x!='pred')}})}return v};
+const hoje=()=>{const d=new Date();return[d.getFullYear(),d.getMonth()+1,d.getDate()]};
+const MES='janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro'.split(' ');
+const dataX=()=>{const[a,m,d]=S.data?S.data.split('-').map(Number):hoje();if(ing())return`${d} ${'January February March April May June July August September October November December'.split(' ')[m-1]} ${a}`;return`${d===1?'1º':d} de ${MES[m-1]} de ${a}`};
+const lista=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+L(' e ',' and ')+a.at(-1);
+const autores=()=>S.autor.split(';').map(x=>x.trim()).filter(Boolean);
+const fins=t=>FIN.filter(f=>t.fin.includes(f[0])).map(f=>f[0]=='out'?(t.out.trim()||L('[outra finalidade]','[other purpose]')):L(f[2],f[3]));
+const nomeT=t=>(t.nome.trim()||L('[ferramenta]','[tool]'))+(t.ver.trim()?` (${t.ver.trim()})`:'');
+const limpo=s=>s.trim().replace(/[.;,\s]+$/,'');
+const linha=t=>{let s=`${nomeT(t)}${t.per.trim()?', '+limpo(t.per):''}: ${fins(t).join('; ')||L('[finalidade]','[purpose]')}.`;
+ const f=FAS.filter(x=>t.fas.includes(x[0])).map(x=>L(x[2],x[3]));if(f.length)s+=` ${f.length>1?L('Fases da pesquisa','Research stages'):L('Fase da pesquisa','Research stage')}: ${lista(f)}.`;else if(tem('cnpq'))s+=L(' Fase da pesquisa: [fase].',' Research stage: [stage].');
+ const m=(l,k)=>{if(t[k].trim())s+=` ${l}: ${limpo(t[k])}.`};m(L('Partes do trabalho','Parts of the work'),'partes');
+ if(t.fin.includes('sint'))s+=` ${L('Fundamentação metodológica dos dados sintéticos ou simulações','Methodological basis for the synthetic data or simulations')}: ${limpo(t.met)||L('[explicação do método]','[method]')}.`;
+ m(L('Principais comandos','Main prompts'),'pro');m(L('Forma de conferência','Verification'),'val');m(L('Dados inseridos e cuidados','Data entered and safeguards'),'dad');return s};
+const vazia=t=>!t.nome.trim()&&!t.fin.length&&!t.fas.length;
+// só modelo preditivo, sem ferramenta generativa
+const usadas=()=>S.predOn&&S.tools.every(vazia)?[]:S.tools;
+const pred=()=>S.predOn?[L('Inteligência artificial preditiva: o trabalho envolveu o treinamento de modelo com a técnica ','Predictive artificial intelligence: this work involved training a model using ')+(limpo(S.ptec)||L('[técnica]','[technique]'))+L(', com a finalidade de ',', for the purpose of ')+(limpo(S.pfin)||L('[finalidade]','[purpose]'))+'.'+(S.pval.trim()?` ${L('Validação','Validation')}: ${limpo(S.pval)}.`:'')]:[];
+const confs=()=>{const p=autores().length>1;return CONF.filter(c=>S.conf.includes(c[0])).map(c=>ing()?CEN[c[0]](p):c[3](p))};
+// blocos: [tipo, texto]
+function texto(){
+ const T=TIPOS[S.tipo],A=autores(),p=A.length>1,nm=L('[autor(a)]','[author]'),nome=lista(A)||nm,tit=limpo(S.titulo)||L('[título]','[title]'),sim=S.uso=='s';
+ const j=x=>x.length<2?x[0]:x.slice(0,-1).join('; ')+L(' e ',' and ')+x.at(-1);
+ const base=S.cit?L(', nos termos ',', in accordance with ')+j(citas().map(([k,d])=>L(`${d} da ${NOR[k][0]}`,`${DEN[d]} of ${NEN[k]}`)))+',':'';
+ const vin=[S.prog,S.inst].map(x=>x.trim()).filter(Boolean).join(', '),v=vin?` (${vin})`:'';
+ const ag=[tem('capes')&&'Capes',tem('cnpq')&&'CNPq',tem('outra')&&(S.agencia.trim()||L('[agência]','[agency]'))].filter(Boolean),apo=ag.length&&!['pro','rel'].includes(S.tipo)?[['p',L('O trabalho conta com apoio de','This work was supported by')+`: ${lista(ag)}.`]]:[];
+ const o=S.orient.trim(),ori=o?L(`, sob orientação de ${o}`,`, supervised by ${o}`):'',obra=L(`na elaboração ${T[1]} “${tit}”`,`in the preparation of ${OEN[S.tipo]} “${tit}”`),aqui=L('na elaboração deste trabalho','in the preparation of this work');
+ const ia=L('sistemas de inteligência artificial','artificial intelligence systems');
+ const us=sim?L(p?'utilizamos':'utilizei',(p?'we':'I')+' used'):L('não '+(p?'utilizamos':'utilizei'),(p?'we':'I')+' did not use');
+ const D=L(p?'Declaramos':'Declaro',p?'We declare':'I declare'),que=L(' que ',' that '),U=usadas(),P=pred(),cf=confs().join(' ')||L('[confirmações]','[confirmations]');
+ if(S.fmt=='form'){
+  if(!sim)return[['q',L('Declaração','Statement')],['p',`${D}${que}${us} ${ia} ${obra}.`]];
+  return[...(U.length?[['q',L('Plataformas utilizadas','Tools used')],['p',U.map(nomeT).join('; ')+'.'],['q',L('Fases e finalidades do uso','Stages and purposes of use')],...U.map(t=>['p',linha(t)])]:[]),...(P.length?[['q',L('Modelo preditivo','Predictive model')],['p',P[0]]]:[]),['q',L('Atestado de revisão humana','Statement of human review')],['p',cf]];
+ }
+ if(S.fmt=='par')return[['p',`${D}${base}${que}${us} ${ia} ${aqui}.${sim?' '+[...U.map(linha),...P,confs().join(' ')].join(' '):''}`.trim()]];
+ const fim=[...apo,['c',`${S.cidade.trim()||L('[cidade]','[city]')}, ${dataX()}.`],...(A.length?A:[nm]).flatMap(a=>[['c',''],['c','_'.repeat(32)],['c',a]])];
+ const h=['h',sim?L('DECLARAÇÃO DE USO DE SISTEMAS DE INTELIGÊNCIA ARTIFICIAL','STATEMENT ON THE USE OF ARTIFICIAL INTELLIGENCE SYSTEMS'):L('DECLARAÇÃO DE NÃO UTILIZAÇÃO DE SISTEMAS DE INTELIGÊNCIA ARTIFICIAL','STATEMENT OF NON-USE OF ARTIFICIAL INTELLIGENCE SYSTEMS')];
+ const ab=L(`${p?'Nós':'Eu'}, ${nome}${v}, ${p?'declaramos':'declaro'}`,`${p?'We':'I'}, ${nome}${v}, declare`)+`${base}${que}${us} ${ia} ${obra}${ori}`;
+ if(!sim)return[h,['p',ab+'.'],...fim];
+ return[h,['p',ab+L(', conforme indicado a seguir.',', as described below.')],...U.map((t,i)=>['i',`${String.fromCharCode(97+i)}) ${linha(t)}`]),...P.map(x=>['p',x]),['p',cf],...fim];
+}
+const tx=s=>s.replace(/[\\{}$&#^_%~]/g,c=>({'\\':'\\textbackslash{}','^':'\\textasciicircum{}','~':'\\textasciitilde{}'}[c]||'\\'+c)).replace(/“/g,'``').replace(/”/g,"''");
+const mk=s=>s.replace(/[\\*_`#<>[\]]/g,'\\$&');
+function saida(){const B=texto(),ln=/^_+$/;
+ if(S.sf=='tex')return B.filter(b=>b[1]||b[0]!='c').map(([k,t])=>k=='h'?`\\begin{center}\n\\textbf{${tx(t)}}\n\\end{center}`:k=='q'?`\\noindent\\textbf{${tx(t)}}`:k=='c'?`\\begin{center}\n${ln.test(t)?'\\rule{8cm}{0.4pt}':tx(t)}\n\\end{center}`:tx(t)).join('\n\n');
+ if(S.sf=='md')return B.filter(b=>b[1]).map(([k,t])=>k=='h'?'## '+mk(t):k=='q'?`**${mk(t)}**`:mk(t)).join('\n\n');
+ return B.map(b=>b[1]).join('\n\n').replace(/(_{5,})\n\n/g,'$1\n').replace(/\n{4,}/g,'\n\n\n')}
+function pend(){
+ const r=[],sim=S.uso=='s',doc=S.fmt=='doc';
+ if(doc||(S.fmt=='form'&&!sim)){if(!S.titulo.trim())r.push('Informe o título do trabalho.')}
+ if(doc){if(!autores().length)r.push('Informe o nome do autor ou da autora.');if(!S.cidade.trim())r.push('Informe a cidade.')}
+ if(tem('outra')&&!S.agencia.trim())r.push('Informe a outra agência.');
+ if((S.tipo=='pro'||S.tipo=='rel')&&!S.apoio.length)r.push('Marque a agência que vai receber o documento.');
+ if(sim&&S.predOn){if(!S.ptec.trim())r.push('Modelo preditivo: informe a técnica.');if(!S.pfin.trim())r.push('Modelo preditivo: informe a finalidade.')}
+ if(sim){usadas().forEach((t,i)=>{const n=t.nome.trim()||`Ferramenta ${i+1}`;
+   if(!t.nome.trim())r.push(`Informe o nome da ferramenta ${i+1}.`);
+   if(!t.fin.length)r.push(`${n}: marque a finalidade.`);
+   if(tem('cnpq')&&!t.fas.length)r.push(`${n}: marque a fase da pesquisa (CNPq 3.004, art. 4º, II).`);
+   if(t.fin.includes('out')&&!t.out.trim())r.push(`${n}: descreva a outra finalidade.`);
+   if(t.fin.includes('sint')&&!t.met.trim())r.push(`${n}: explique o método dos dados sintéticos (Capes, art. 30, II).`);
+   if(S.tipo=='rel'&&tem('capes')){const x=FIN.filter(f=>t.fin.includes(f[0])&&!RELOK.includes(f[0])).map(f=>f[1].toLowerCase());if(x.length)r.push(`${n}: uso não permitido em relatório à Capes (art. 33): ${x.join('; ')}.`)}});
+  const c=CONF.filter(c=>!S.conf.includes(c[0])).length;if(c)r.push(c==1?'Falta 1 confirmação. Se não puder marcar, corrija o trabalho antes.':`Faltam ${c} confirmações. Se não puder marcar alguma, corrija o trabalho antes.`)}
+ return r;
+}
+const NF={doc:'Folha avulsa, com espaço para assinatura.',par:'Para a seção sobre uso de IA do próprio trabalho.',form:'Respostas separadas, para campos de agências, programas e revistas.'};
+function ver(){
+ const P=pend();
+ $('folha').innerHTML=S.sf!='txt'?`<pre>${esc(saida())}</pre>`:texto().map(([k,t])=>{const x=esc(t).replace(/\[[^\]]+\]/g,'<mark>$&</mark>');return k=='h'?`<h3>${x}</h3>`:k=='q'?`<p style="margin:0"><b>${x}</b></p>`:k=='c'?`<p class="c">${x||'&nbsp;'}</p>`:`<p${k=='i'?' class="i"':''}>${x}</p>`}).join('');
+ $('pend').hidden=!P.length;$('pend').innerHTML=`<b>Antes de copiar</b><ul>${P.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+ $('copiar').disabled=$('word').disabled=!!P.length;
+ $('barT').textContent=P.length?(P.length==1?'Falta 1 item':`Faltam ${P.length} itens`):'Pronta para copiar';
+ $('tipoN').textContent=TIPOS[S.tipo][2];$('fmtN').textContent=NF[S.fmt];
+ $('agBox').hidden=!tem('outra');$('predBox').hidden=S.uso!='s';$('predF').hidden=!S.predOn;$('enN').hidden=!ing();const ci=citas().map(c=>c[0]);$('nl').innerHTML=Object.entries(NOR).map(([k,n])=>`<article><h3>${n[1]}</h3>${ci.includes(k)?'<span class="on">Citada na sua declaração</span>':''}<p><b>Vale para:</b> ${n[2]}</p><p>${n[3]}</p><p><a href="${n[4]}">Ler a norma</a></p></article>`).join('');$('toolsBox').hidden=$('confBox').hidden=S.uso!='s';$('msg').textContent='';
+ try{S.salvar?localStorage.setItem(KEY,JSON.stringify(S)):localStorage.removeItem(KEY)}catch{}
+}
+function tools(){
+ $('tools').innerHTML=S.tools.map((t,i)=>`<div class="tool"><div class="row"><h3>Ferramenta ${i+1}</h3>${S.tools.length>1?`<button type="button" class="link" data-del="${i}" aria-label="Remover ferramenta ${i+1}">Remover</button>`:''}</div>
+<div class="two">${[['nome','Nome','ChatGPT, Gemini, DeepL'],['ver','Versão, quando disponível','GPT-5, 2.5 Pro'],['per','Período de uso','de março a junho de 2026'],['partes','Partes do trabalho','introdução e resumo']].map(([k,l,h])=>`<label class="f">${l}<input id="t${i}-${k}" data-t="${i}" data-k="${k}"${k=='nome'?' list="lf"':''} value="${esc(t[k])}">${h?`<small>Ex.: ${h}</small>`:''}</label>`).join('')}</div>
+<fieldset><legend>Em que fase da pesquisa?</legend><div class="chk">${FAS.map(f=>`<label class="ck"><input type="checkbox" id="t${i}-s-${f[0]}" data-t="${i}" data-s="${f[0]}"${t.fas.includes(f[0])?' checked':''}><span>${f[1]}</span></label>`).join('')}</div></fieldset>
+<fieldset><legend>Para que usou?</legend>${FIN.map(f=>`<label class="ck"><input type="checkbox" id="t${i}-f-${f[0]}" data-t="${i}" data-f="${f[0]}"${t.fin.includes(f[0])?' checked':''}><span>${f[1]}</span></label>`).join('')}</fieldset>
+${t.fin.includes('out')?`<label class="f">Qual outra finalidade?<input id="t${i}-out" data-t="${i}" data-k="out" value="${esc(t.out)}"></label>`:''}
+${t.fin.includes('sint')?`<label class="f">Como os dados sintéticos ou simulações foram gerados e por quê?<textarea id="t${i}-met" data-t="${i}" data-k="met">${esc(t.met)}</textarea><small>A portaria exige declaração e fundamentação metodológica explícita (Capes, art. 30, II).</small></label>`:''}
+<details data-det="${i}"${t.ab||t.pro||t.val||t.dad?' open':''}><summary>Mais detalhes (opcional)</summary><div>${[['pro','Principais comandos (<i>prompts</i>)'],['val','Como você conferiu os resultados'],['dad','Que dados inseriu e com que cuidados']].map(([k,l])=>`<label class="f">${l}<textarea id="t${i}-${k}" data-t="${i}" data-k="${k}">${esc(t[k])}</textarea></label>`).join('')}</div></details></div>`).join('');
+}
+function tudo(){['predOn','cit','salvar'].forEach(k=>$(k).checked=S[k]);document.querySelectorAll('[data-a]').forEach(e=>e.checked=tem(e.dataset.a));F.forEach(k=>$(k).value=S[k]);$('usoS').checked=S.uso=='s';$('usoN').checked=S.uso!='s';({doc:$('fD'),par:$('fP'),form:$('fF')}[S.fmt]||$('fD')).checked=true;
+ $('conf').innerHTML=CONF.map(c=>`<label class="ck"><input type="checkbox" id="c-${c[0]}" data-c="${c[0]}"${S.conf.includes(c[0])?' checked':''}><span><b>${c[1]}</b><span class="hint">${c[2]}</span></span></label>`).join('');tools();ver()}
+const alt=(a,v,on)=>on?[...new Set([...a,v])]:a.filter(x=>x!=v);
+$('tipo').innerHTML=Object.entries(TIPOS).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
+$('lf').innerHTML=FER.map(x=>`<option value="${x}">`).join('');
+$('form').addEventListener('submit',e=>e.preventDefault());
+document.addEventListener('input',e=>{const x=e.target,d=x.dataset;
+ if(['predOn','cit','salvar'].includes(x.id))S[x.id]=x.checked;
+ else if(F.includes(x.id))S[x.id]=x.value;
+ else if(x.name=='uso'||x.name=='fmt')S[x.name]=x.value;
+ else if(d.c)S.conf=alt(S.conf,d.c,x.checked);
+ else if(d.a)S.apoio=alt(S.apoio,d.a,x.checked);
+ else if(d.s){const t=S.tools[d.t];t.fas=alt(t.fas,d.s,x.checked)}
+ else if(d.f){const t=S.tools[d.t];t.fin=alt(t.fin,d.f,x.checked);if(d.f=='out'||d.f=='sint'){tools();$(x.id).focus()}}
+ else if(d.k)S.tools[d.t][d.k]=x.value;
+ else return;ver()});
+$('tools').addEventListener('click',e=>{const i=e.target.dataset.del;if(i!=null){S.tools.splice(+i,1);tools();ver();$('add').focus()}});
+$('tools').addEventListener('toggle',e=>{const i=e.target.dataset.det;if(i!=null&&S.tools[i])S.tools[i].ab=e.target.open},true);
+$('add').onclick=()=>{S.tools.push(novo());tools();ver();$(`t${S.tools.length-1}-nome`).focus()};
+$('ex').onclick=()=>{S=load({v:2,apoio:['cnpq'],tipo:'dis',titulo:'Orçamento municipal e participação social: um estudo de caso',autor:'Maria Exemplo da Silva',orient:'João Exemplo Souza',prog:'Programa de Pós-Graduação em Administração Pública',inst:'Universidade Exemplo',cidade:'Teófilo Otoni',tools:[{...novo(),nome:'ChatGPT',ver:'GPT-5',fas:['con','red','rev'],per:'de março a junho de 2026',partes:'introdução e resumo',fin:['rev','plan']},{...novo(),nome:'DeepL',fas:['red'],partes:'resumo em inglês',fin:['trad']}],fmt:S.fmt});tudo();$('msg').textContent='Exemplo fictício. Troque pelos seus dados e marque as confirmações.'};
+const lq=v=>{$('limpar').hidden=v;$('limpaQ').hidden=!v};
+$('limpar').onclick=()=>{lq(true);$('limpaC').focus()};$('limpaC').onclick=()=>lq(false);$('limpaS').onclick=()=>{S=vazio();lq(false);tudo()};
+$('copiar').onclick=async()=>{const s=saida();
+ try{await navigator.clipboard.writeText(s);$('msg').textContent='Texto copiado.'}
+ catch{const r=document.createRange();r.selectNodeContents($('folha'));const g=getSelection();g.removeAllRanges();g.addRange(r);$('msg').textContent='O texto foi selecionado. Use a opção Copiar do aparelho.'}};
+const lib=()=>window.docx?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='vendor/docx-8.5.0.umd.js';s.onload=ok;s.onerror=no;document.head.append(s)});
+async function gerar(){await lib();const X=window.docx,A=X.AlignmentType;
+ const ps=texto().map(([k,t])=>new X.Paragraph({alignment:k=='h'||k=='c'?A.CENTER:A.JUSTIFIED,indent:k=='i'?{left:425}:k=='p'&&S.fmt=='doc'?{firstLine:709}:undefined,spacing:{line:k=='c'?240:360,after:k=='h'?360:k=='c'?60:120},children:[new X.TextRun({text:t,bold:k=='h'||k=='q',font:'Arial',size:24})]}));
+ return X.Packer.toBlob(new X.Document({sections:[{properties:{page:{size:{width:11906,height:16838},margin:{top:1701,left:1701,right:1134,bottom:1134}}},children:ps}]}))}
+$('word').onclick=async()=>{$('msg').textContent='Preparando o arquivo.';try{const b=await gerar();const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Declaracao de uso de IA.docx';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000);$('msg').textContent='Arquivo baixado.'}catch{$('msg').textContent='Não foi possível baixar. Use Copiar texto.'}};
+const start=d=>{let o=d;if(!o||!o.tools)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}S=load(o);tudo()};
+start(null);
+}
+</script>
+</body>
+</html>
