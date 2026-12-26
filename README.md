@@ -9,7 +9,7 @@ Página que monta a declaração de uso de inteligência artificial em trabalhos
 - Cita as normas conforme o tipo de trabalho e a agência de fomento.
 - Gera documento com assinatura, parágrafo para o próprio trabalho ou respostas para formulário.
 - Sai em português ou inglês, como texto, Markdown, LaTeX ou Word.
-- Mostra o que falta antes de liberar a cópia.
+- Mostra o que falta antes de entregar.
 - Tem seção própria para modelos preditivos.
 
 ## Privacidade

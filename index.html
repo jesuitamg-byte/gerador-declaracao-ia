@@ -86,7 +86,7 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0 0 8px;font-weight:600}
 .tabs input{width:20px;height:20px;accent-color:var(--blue);margin:0}
 #folha{background:#fff;color:#10233f;border:1.5px solid #8593a8;border-radius:4px;padding:clamp(20px,4vw,40px);font:15px/1.6 Arial,sans-serif;overflow-wrap:anywhere;box-shadow:8px 8px 0 #1747c9}
 #folha h3{font-size:16px;text-align:center;line-height:1.35;margin-bottom:20px}
-#folha p{margin-bottom:12px}#folha .i{padding-left:18px}#folha .c{text-align:center;margin:0}
+#folha p{margin-bottom:12px}#folha .i{white-space:pre-line;padding-left:18px}#folha .c{text-align:center;margin:0}
 #folha mark{background:#ffe7a0;color:#10233f;padding:0 3px}
 #folha pre{margin:0;white-space:pre-wrap;font:13px/1.55 ui-monospace,Menlo,Consolas,monospace}
 #pend ul{margin:6px 0 0;padding-left:20px}
@@ -215,9 +215,14 @@ const autores=()=>S.autor.split(';').map(x=>x.trim()).filter(Boolean);
 const fins=t=>FIN.filter(f=>t.fin.includes(f[0])).map(f=>f[0]=='out'?(t.out.trim()||L('[outra finalidade]','[other purpose]')):L(f[2],f[3]));
 const nomeT=t=>(t.nome.trim()||L('[ferramenta]','[tool]'))+(t.ver.trim()?` (${t.ver.trim()})`:'');
 const limpo=s=>s.trim().replace(/[.;,\s]+$/,'');
-const linha=t=>{let s=`${nomeT(t)}${t.per.trim()?', '+limpo(t.per):''}: ${fins(t).join('; ')||L('[finalidade]','[purpose]')}.`;
- const f=FAS.filter(x=>t.fas.includes(x[0])).map(x=>L(x[2],x[3]));if(f.length)s+=` ${f.length>1?L('Fases da pesquisa','Research stages'):L('Fase da pesquisa','Research stage')}: ${lista(f)}.`;else if(tem('cnpq'))s+=L(' Fase da pesquisa: [fase].',' Research stage: [stage].');
- const m=(l,k)=>{if(t[k].trim())s+=` ${l}: ${limpo(t[k])}.`};m(L('Partes do trabalho','Parts of the work'),'partes');
+const periodo=t=>{const x=limpo(t.per);return!x?'':ing()?` (${x})`:/^(em|no|na|nos|nas|entre|durante|desde|até|ao)\s/i.test(x)?' '+x:' no período de '+x.replace(/^(no período )?de\s+/i,'')};
+// doc: tópico do documento; senão, frase corrida do parágrafo e do formulário
+const linha=(t,doc)=>{const n=nomeT(t),pr=periodo(t),fn=fins(t).join('; ')||L('[finalidade]','[purpose]');
+ let s=doc?L(`Ferramenta ${n}${pr&&','+pr}:\nfoi usada para ${fn}.`,`Tool: ${n}${pr}:\nit was used for ${fn}.`):L(`A ferramenta ${n} foi usada${pr} para ${fn}.`,`The tool ${n} was used${pr} for ${fn}.`);
+ const f=FAS.filter(x=>t.fas.includes(x[0])).map(x=>L(x[2],x[3])),um=f.length==1,fl=f.length?lista(f):tem('cnpq')?L('[fase]','[stage]'):'';
+ if(fl)s+=' '+(doc?L(um?'Etapa da pesquisa em que foi usada':'Etapas da pesquisa em que foi usada',um?'Research stage in which it was used':'Research stages in which it was used'):L(um?'Fase da pesquisa':'Fases da pesquisa',um?'Research stage':'Research stages'))+`: ${fl}.`;
+ const m=(l,k)=>{if(t[k].trim())s+=` ${l}: ${limpo(t[k])}.`};
+ m(doc?L('Partes do trabalho','Parts of the work'):L(`A ferramenta ${n} foi usada nas seguintes partes do trabalho`,`The tool ${n} was used in the following parts of the work`),'partes');
  if(t.fin.includes('sint'))s+=` ${L('Fundamentação metodológica dos dados sintéticos ou simulações','Methodological basis for the synthetic data or simulations')}: ${limpo(t.met)||L('[explicação do método]','[method]')}.`;
  m(L('Principais comandos','Main prompts'),'pro');m(L('Forma de conferência','Verification'),'val');m(L('Dados inseridos e cuidados','Data entered and safeguards'),'dad');return s};
 const vazia=t=>!t.nome.trim()&&!t.fin.length&&!t.fas.length;
@@ -240,16 +245,16 @@ function texto(){
   if(!sim)return[['q',L('Declaração','Statement')],['p',`${D}${que}${us} ${ia} ${obra}.`]];
   return[...(U.length?[['q',L('Plataformas utilizadas','Tools used')],['p',U.map(nomeT).join('; ')+'.'],['q',L('Fases e finalidades do uso','Stages and purposes of use')],...U.map(t=>['p',linha(t)])]:[]),...(P.length?[['q',L('Modelo preditivo','Predictive model')],['p',P[0]]]:[]),['q',L('Atestado de revisão humana','Statement of human review')],['p',cf]];
  }
- if(S.fmt=='par')return[['p',`${D}${base}${que}${us} ${ia} ${aqui}.${sim?' '+[...U.map(linha),...P,confs().join(' ')].join(' '):''}`.trim()]];
+ if(S.fmt=='par')return[['p',`${D}${base}${que}${us} ${ia} ${aqui}.${sim?' '+[...U.map(t=>linha(t)),...P,confs().join(' ')].join(' '):''}`.trim()]];
  const fim=[...apo,['c',`${S.cidade.trim()||L('[cidade]','[city]')}, ${dataX()}.`],...(A.length?A:[nm]).flatMap(a=>[['c',''],['c','_'.repeat(32)],['c',a]])];
  const h=['h',sim?L('DECLARAÇÃO DE USO DE SISTEMAS DE INTELIGÊNCIA ARTIFICIAL','STATEMENT ON THE USE OF ARTIFICIAL INTELLIGENCE SYSTEMS'):L('DECLARAÇÃO DE NÃO UTILIZAÇÃO DE SISTEMAS DE INTELIGÊNCIA ARTIFICIAL','STATEMENT OF NON-USE OF ARTIFICIAL INTELLIGENCE SYSTEMS')];
  const ab=L(`${p?'Nós':'Eu'}, ${nome}${v}, ${p?'declaramos':'declaro'}`,`${p?'We':'I'}, ${nome}${v}, declare`)+`${base}${que}${us} ${ia} ${obra}${ori}`;
  if(!sim)return[h,['p',ab+'.'],...fim];
- return[h,['p',ab+L(', conforme indicado a seguir.',', as described below.')],...U.map((t,i)=>['i',`${String.fromCharCode(97+i)}) ${linha(t)}`]),...P.map(x=>['p',x]),['p',cf],...fim];
+ return[h,['p',ab+L(', conforme indicado a seguir.',', as described below.')],...U.map((t,i)=>['i',`${String.fromCharCode(97+i)}) ${linha(t,true)}`]),...P.map(x=>['p',x]),['p',cf],...fim];
 }
 const tx=s=>s.replace(/[\\{}$&#^_%~]/g,c=>({'\\':'\\textbackslash{}','^':'\\textasciicircum{}','~':'\\textasciitilde{}'}[c]||'\\'+c)).replace(/“/g,'``').replace(/”/g,"''");
 const mk=s=>s.replace(/[\\*_`#<>[\]]/g,'\\$&');
-function saida(){const B=texto(),ln=/^_+$/;
+function saida(){const B=texto().map(b=>S.sf=='txt'?b:[b[0],b[1].replace(/\n/g,' ')]),ln=/^_+$/;
  if(S.sf=='tex')return B.filter(b=>b[1]||b[0]!='c').map(([k,t])=>k=='h'?`\\begin{center}\n\\textbf{${tx(t)}}\n\\end{center}`:k=='q'?`\\noindent\\textbf{${tx(t)}}`:k=='c'?`\\begin{center}\n${ln.test(t)?'\\rule{8cm}{0.4pt}':tx(t)}\n\\end{center}`:tx(t)).join('\n\n');
  if(S.sf=='md')return B.filter(b=>b[1]).map(([k,t])=>k=='h'?'## '+mk(t):k=='q'?`**${mk(t)}**`:mk(t)).join('\n\n');
  return B.map(b=>b[1]).join('\n\n').replace(/(_{5,})\n\n/g,'$1\n').replace(/\n{4,}/g,'\n\n\n')}
@@ -274,9 +279,8 @@ const NF={doc:'Folha avulsa, com espaço para assinatura.',par:'Para a seção s
 function ver(){
  const P=pend();
  $('folha').innerHTML=S.sf!='txt'?`<pre>${esc(saida())}</pre>`:texto().map(([k,t])=>{const x=esc(t).replace(/\[[^\]]+\]/g,'<mark>$&</mark>');return k=='h'?`<h3>${x}</h3>`:k=='q'?`<p style="margin:0"><b>${x}</b></p>`:k=='c'?`<p class="c">${x||'&nbsp;'}</p>`:`<p${k=='i'?' class="i"':''}>${x}</p>`}).join('');
- $('pend').hidden=!P.length;$('pend').innerHTML=`<b>Antes de copiar</b><ul>${P.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
- $('copiar').disabled=$('word').disabled=!!P.length;
- $('barT').textContent=P.length?(P.length==1?'Falta 1 item':`Faltam ${P.length} itens`):'Pronta para copiar';
+ $('pend').hidden=!P.length;$('pend').innerHTML=`<b>Antes de entregar</b><ul>${P.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+ $('barT').textContent=P.length?(P.length==1?'Falta 1 item':`Faltam ${P.length} itens`):'Declaração completa';
  $('tipoN').textContent=TIPOS[S.tipo][2];$('fmtN').textContent=NF[S.fmt];
  $('agBox').hidden=!tem('outra');$('predBox').hidden=S.uso!='s';$('predF').hidden=!S.predOn;$('enN').hidden=!ing();const ci=citas().map(c=>c[0]);$('nl').innerHTML=Object.entries(NOR).map(([k,n])=>`<article><h3>${n[1]}</h3>${ci.includes(k)?'<span class="on">Citada na sua declaração</span>':''}<p><b>Vale para:</b> ${n[2]}</p><p>${n[3]}</p><p><a href="${n[4]}">Ler a norma</a></p></article>`).join('');$('toolsBox').hidden=$('confBox').hidden=S.uso!='s';$('msg').textContent='';
  try{S.salvar?localStorage.setItem(KEY,JSON.stringify(S)):localStorage.removeItem(KEY)}catch{}
@@ -312,14 +316,23 @@ $('add').onclick=()=>{S.tools.push(novo());tools();ver();$(`t${S.tools.length-1}
 $('ex').onclick=()=>{S=load({v:2,apoio:['cnpq'],tipo:'dis',titulo:'Orçamento municipal e participação social: um estudo de caso',autor:'Maria Exemplo da Silva',orient:'João Exemplo Souza',prog:'Programa de Pós-Graduação em Administração Pública',inst:'Universidade Exemplo',cidade:'Teófilo Otoni',tools:[{...novo(),nome:'ChatGPT',ver:'GPT-5',fas:['con','red','rev'],per:'de março a junho de 2026',partes:'introdução e resumo',fin:['rev','plan']},{...novo(),nome:'DeepL',fas:['red'],partes:'resumo em inglês',fin:['trad']}],fmt:S.fmt});tudo();$('msg').textContent='Exemplo fictício. Troque pelos seus dados e marque as confirmações.'};
 const lq=v=>{$('limpar').hidden=v;$('limpaQ').hidden=!v};
 $('limpar').onclick=()=>{lq(true);$('limpaC').focus()};$('limpaC').onclick=()=>lq(false);$('limpaS').onclick=()=>{S=vazio();lq(false);tudo()};
-$('copiar').onclick=async()=>{const s=saida();
- try{await navigator.clipboard.writeText(s);$('msg').textContent='Texto copiado.'}
- catch{const r=document.createRange();r.selectNodeContents($('folha'));const g=getSelection();g.removeAllRanges();g.addRange(r);$('msg').textContent='O texto foi selecionado. Use a opção Copiar do aparelho.'}};
+// aviso quando ainda há pendência: copia assim mesmo, como rascunho
+const fecho=x=>x+(pend().length?' Ainda é um rascunho: veja o que falta em “Antes de entregar”.':'');
+const rico=()=>texto().map(([k,t])=>{const x=esc(t).replace(/\n/g,'<br>')||'&nbsp;';return`<p style="font-family:Arial,sans-serif;font-size:12pt;line-height:1.5;margin:0 0 8pt;text-align:${k=='h'||k=='c'?'center':k=='i'?'left':'justify'}">${k=='h'||k=='q'?`<b>${x}</b>`:x}</p>`}).join('');
+function copiaAntiga(txt,html){const f=e=>{e.preventDefault();e.stopPropagation();e.clipboardData.setData('text/plain',txt);if(html)e.clipboardData.setData('text/html',html);feito=true};let feito=false,ok=false;
+ const a=document.createElement('textarea');a.value=txt;a.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px';document.body.append(a);a.focus({preventScroll:true});a.select();a.setSelectionRange(0,txt.length);
+ document.addEventListener('copy',f,true);try{ok=document.execCommand('copy')}catch{}document.removeEventListener('copy',f,true);a.remove();$('copiar').focus({preventScroll:true});return ok}
+$('copiar').onclick=async()=>{const s=saida(),h=S.sf=='txt'?rico():'';let ok=false;
+ try{if(h&&window.ClipboardItem&&navigator.clipboard?.write){await navigator.clipboard.write([new ClipboardItem({'text/plain':new Blob([s],{type:'text/plain'}),'text/html':new Blob([h],{type:'text/html'})})]);ok=true}}catch{}
+ if(!ok)try{await navigator.clipboard.writeText(s);ok=true}catch{}
+ if(!ok)ok=copiaAntiga(s,h);
+ if(ok){$('msg').textContent=fecho('Texto copiado.');$('copiar').textContent='Copiado';setTimeout(()=>$('copiar').textContent='Copiar texto',2000);return}
+ const r=document.createRange();r.selectNodeContents($('folha'));const g=getSelection();g.removeAllRanges();g.addRange(r);$('msg').textContent='O navegador bloqueou a cópia. O texto foi selecionado: use a opção Copiar do aparelho.'};
 const lib=()=>window.docx?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='vendor/docx-8.5.0.umd.js';s.onload=ok;s.onerror=no;document.head.append(s)});
 async function gerar(){await lib();const X=window.docx,A=X.AlignmentType;
- const ps=texto().map(([k,t])=>new X.Paragraph({alignment:k=='h'||k=='c'?A.CENTER:A.JUSTIFIED,indent:k=='i'?{left:425}:k=='p'&&S.fmt=='doc'?{firstLine:709}:undefined,spacing:{line:k=='c'?240:360,after:k=='h'?360:k=='c'?60:120},children:[new X.TextRun({text:t,bold:k=='h'||k=='q',font:'Arial',size:24})]}));
+ const ps=texto().map(([k,t])=>new X.Paragraph({alignment:k=='h'||k=='c'?A.CENTER:k=='i'?A.LEFT:A.JUSTIFIED,indent:k=='i'?{left:425}:k=='p'&&S.fmt=='doc'?{firstLine:709}:undefined,spacing:{line:k=='c'?240:360,after:k=='h'?360:k=='c'?60:120},children:t.split('\n').map((u,i)=>new X.TextRun({text:u,break:i?1:undefined,bold:k=='h'||k=='q',font:'Arial',size:24}))}));
  return X.Packer.toBlob(new X.Document({sections:[{properties:{page:{size:{width:11906,height:16838},margin:{top:1701,left:1701,right:1134,bottom:1134}}},children:ps}]}))}
-$('word').onclick=async()=>{$('msg').textContent='Preparando o arquivo.';try{const b=await gerar();const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Declaracao de uso de IA.docx';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000);$('msg').textContent='Arquivo baixado.'}catch{$('msg').textContent='Não foi possível baixar. Use Copiar texto.'}};
+$('word').onclick=async()=>{$('msg').textContent='Preparando o arquivo.';try{const b=await gerar();const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Declaracao de uso de IA.docx';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000);$('msg').textContent=fecho('Arquivo baixado.')}catch{$('msg').textContent='Não foi possível baixar. Use Copiar texto.'}};
 const start=d=>{let o=d;if(!o||!o.tools)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}S=load(o);tudo()};
 start(null);
 }
