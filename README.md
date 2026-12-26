@@ -27,8 +27,14 @@ Nada do que é digitado é enviado a um servidor. O rascunho fica no navegador d
 
 O modelo é uma sugestão, sem vínculo com a Capes, o CNPq ou o CNE. Não substitui a leitura das normas nem o formulário do programa, da revista ou da agência. A exatidão do que se declara é responsabilidade de quem assina.
 
-## Como abrir no computador
+## Autoria
 
-Baixe os arquivos e abra o `index.html` no navegador. Não há instalação.
+Gabriel de Jesus Souza Ferreira. Programa de Pós-Graduação em Administração Pública (PPGAP), Universidade Federal dos Vales do Jequitinhonha e Mucuri (UFVJM).
 
-A geração do arquivo Word usa a biblioteca [docx](https://github.com/dolanmiu/docx) 8.5.0, cuja licença está em `vendor/docx-LICENSE.txt`.
+Iniciativa do autor. Não é um produto oficial da UFVJM.
+
+## Licença
+
+Todos os direitos reservados. O uso da página é gratuito, e as declarações geradas são de quem as cria. O código não pode ser copiado, modificado nem reaproveitado sem autorização do autor. Veja `LICENSE.txt`.
+
+A geração do arquivo Word usa a biblioteca [docx](https://github.com/dolanmiu/docx) 8.5.0, que segue a licença própria, em `vendor/docx-LICENSE.txt`.

@@ -1,0 +1,18 @@
+Gerador de declaração de uso de IA
+Copyright (c) 2026 Gabriel de Jesus Souza Ferreira. Todos os direitos reservados.
+
+É permitido:
+- usar gratuitamente a página publicada pelo autor;
+- usar, editar e publicar as declarações geradas nela;
+- divulgar o endereço da página.
+
+Não é permitido, sem autorização prévia e por escrito do autor, copiar,
+modificar, redistribuir, republicar ou reaproveitar o código, no todo ou em
+parte, inclusive em outros projetos. Ficam ressalvados os usos garantidos por
+lei e pelos termos de serviço do GitHub.
+
+A ferramenta é oferecida no estado em que se encontra, sem garantia. A
+exatidão da declaração é responsabilidade de quem a assina.
+
+A biblioteca docx, na pasta vendor, pertence aos seus autores e segue a
+licença própria, em vendor/docx-LICENSE.txt.
